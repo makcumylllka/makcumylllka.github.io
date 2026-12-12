@@ -20,7 +20,7 @@ const poster=new Image();poster.style.cssText='position:absolute;inset:0;width:1
 strips.forEach((url,k)=>{queue[k*6+i]={i,k,url:url.slice(4,-1).replace(/["']/g,'')}});
 let held=false,last=-1,slot=0,pos=i*3;const film=a.querySelector('span'),count=a.querySelector('small');
 a.onpointerdown=()=>held=true;a.onpointercancel=()=>held=false;a.onpointerup=()=>setTimeout(()=>held=false,350);a.onblur=()=>held=false;
-function render(){if(held)return;const loaded=ready[i];if(loaded[slot]&&pos>=20){const next=(slot+1)%5;if(loaded[next])slot=next;pos=0}const k=slot,r=data[i*5+k];if(k!==last){last=k;a.href=r.url;count.textContent=(r.views>=1e6?+(r.views/1e6).toFixed(1)+' млн':r.views/1000+' тыс.').replace('.',',');a.setAttribute('aria-label',r.category+' — ролик '+(k+1))}
+function render(){if(held)return;const loaded=ready[i];if(loaded[slot]&&pos>=20){const next=(slot+1)%5;if(loaded[next])slot=next;pos=0}const k=slot,r=data[i*5+k];if(k!==last){last=k;a.href=r.url;count.textContent=(r.views>=1e6?+(r.views/1e6).toFixed(1)+' млн':r.views/1000+' тыс').replace('.',',');a.setAttribute('aria-label',r.category+' — ролик '+(k+1))}
 if(loaded[k]){film.style.backgroundImage=strips[k];film.style.backgroundPosition=(pos*100/19)+'% 0';pos++}}
 render(i*3);box.replaceWith(a);return render});
 async function loadAd(job){const img=new Image();img.fetchPriority=job.k?'low':'auto';try{await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=job.url});if(img.decode)await img.decode();ready[job.i][job.k]=img}catch(e){if(!job.retry)setTimeout(()=>loadAd({...job,retry:true}),4000)}}
