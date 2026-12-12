@@ -1,0 +1,30 @@
+name: Tiny previews
+on:
+  push:
+    paths: ['.github/workflows/tiny-previews.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install pillow
+          python - <<'PY'
+          import base64,io,json
+          from PIL import Image,ImageOps
+          out={}
+          for name in '13b24c62728c9b 59d0aa4ae78e3f 69fa97ef451ebd f1cd9fac3919a8 19d11cfca49243 458ed0772e5cb3 5d5c786923c9f1'.split():
+              im=ImageOps.exif_transpose(Image.open(name+'.jpeg')).convert('RGB')
+              im.thumbnail((320,480) if not out else (96,192))
+              b=io.BytesIO()
+              im.save(b,'WEBP',quality=55)
+              out[name+'.jpeg']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+          open('tiny-previews.json','w').write(json.dumps(out))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tiny-previews.json
+          git commit -m 'Prepare seven small WebP previews'
+          git push
