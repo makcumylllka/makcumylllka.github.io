@@ -86,3 +86,23 @@ document.querySelectorAll('#project-shelters .filmreviews img').forEach(im=>{
 function soften(){const c=document.createElement('canvas'),w=c.width=im.naturalWidth,h=c.height=im.naturalHeight,x=c.getContext('2d');x.drawImage(im,0,0);const a=x.getImageData(0,0,w,h),d=a.data;for(let i=0;i<d.length;i+=4){const hi=Math.max(d[i],d[i+1],d[i+2]),lo=Math.min(d[i],d[i+1],d[i+2]);d[i+3]=128+127*Math.min(1,Math.max(0,(hi-85)/95,(hi-lo-12)/25))}x.putImageData(a,0,0);c.toBlob(b=>{if(b)im.src=URL.createObjectURL(b)})}
 if(im.complete&&im.naturalWidth)soften();else im.addEventListener('load',soften,{once:true})})
 </script>
+<style id="desktop-project-scroll-fix">
+@media (min-width: 761px), (hover: hover) and (pointer: fine) {
+  /* Desktop comments scroll in sequence without overlapping. */
+  html body #project-shelters article .filmreviews img:first-child {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+  }
+  /* Keep the same centered content width, but scroll across the full viewport. */
+  html body #project-producer.detailpage > #angelcase {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: 68px max(12px, calc((100% - 526px) / 2)) 80px !important;
+  }
+}
+</style>
