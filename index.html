@@ -97,11 +97,11 @@ const policy=`<small>Редакция от 16 декабря 2026 года</smal
 const biz=[['Индивидуальный предприниматель','Шпакович Максим Сергеевич'],['ИНН','233613208897'],['ОГРНИП','325237500491911'],['Дата регистрации','13 ноября 2025 года'],['Рабочая почта','barunitymaks3@gmail.com']].map(([label,v])=>`<div${label==='Рабочая почта'?' data-work-email':''} style="display:flex;align-items:center;margin-bottom:12px"><div style="flex:1;min-width:0;overflow-wrap:anywhere"><small style="display:block">${label}</small><span style="user-select:text;-webkit-user-select:text">${v}</span></div><button type="button" data-copy aria-label="Скопировать: ${label}" style="width:44px;justify-content:center;flex:none">${icon('M9 9H21V21H9Z M15 6V3H3V15H6')}</button></div>`).join('')+'<div role="status" style="color:#c9a34e;font-size:13px"></div><a href="https://egrul.nalog.ru/" target="_blank" rel="noopener" style="display:block;text-align:center;border:1px solid #c9a34e;color:#c9a34e;border-radius:30px;padding:10px;text-decoration:none">Проверить на сайте ФНС ↗</a>';
 root.addEventListener('click',async e=>{const btn=e.target.closest('[data-copy]');if(!btn)return;const value=btn.previousElementSibling.querySelector('span').textContent,status=btn.closest('article').querySelector('[role=status]');let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{const t=document.createElement('textarea');t.value=value;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';d.append(t);try{t.focus();t.select();t.setSelectionRange(0,value.length);ok=document.execCommand('copy')}catch{}t.remove();btn.focus({preventScroll:true})}status.textContent=ok?btn.previousElementSibling.querySelector('small').textContent+': скопировано':'Выделите значение долгим нажатием и выберите «Копировать».';if(ok){btn.innerHTML=icon('M4 12L10 18L20 6');setTimeout(()=>{btn.innerHTML=icon('M9 9H21V21H9Z M15 6V3H3V15H6')},1500)}});
 const rknPages=[["Telegram","@makcumylllka_official","686df3287ddaae331a73772a"],
-  ["TikTok","@makcumylllka","68c91ba5cac0c26006664f7b"],
-  ["ВК","id370041591","6756f0082d90d3244c845729"],
-  ["ВК","makcumylllkaa","6a730bbcb434a49d787cbb0e"],
   ["YouTube","@makcumylllka_official","675bfbb9e9320a200a942ce8"],
-  ["TikTok","@makcumylllka_official","6756d5d1d793bc0b0ba8e499"]];
+  ["TikTok","@makcumylllka_official","6756d5d1d793bc0b0ba8e499"],
+  ["TikTok","@makcumylllka","68c91ba5cac0c26006664f7b"],
+  ["ВК","makcumylllkaa","6a730bbcb434a49d787cbb0e"],
+  ["ВК","id370041591","6756f0082d90d3244c845729"]];
 const docs=biz+`<section class="rkn"><h3>Перечень Роскомнадзора (РКН)</h3>
 <p>Проверить страницу на Госуслугах</p>
 ${rknPages.map(([network,account,id])=>`<a href="https://gosuslugi.ru/snet/${id}" target="_blank" rel="noopener noreferrer"><span>${network} <small>${account}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</section>`;
